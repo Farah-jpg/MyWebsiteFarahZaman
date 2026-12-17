@@ -450,6 +450,22 @@
   .lightbox img{ max-height:90vh; max-width:94vw; object-fit:contain; border:1px solid var(--line-strong); }
   @media (max-width:900px){ .int-grid,.gallery{ grid-template-columns:1fr 1fr; } }
   @media (max-width:620px){ .int-grid,.gallery{ grid-template-columns:1fr; } }
+.album{max-width:650px;margin:36px auto 0;background:var(--ink-2);border:1px solid var(--line);touch-action:pan-y pinch-zoom}
+.album figure{margin:0}
+.album figure[hidden]{display:none}
+.album-view img{width:100%;height:clamp(245px,42vw,350px);object-fit:contain;background:#100c0f;filter:brightness(1.36)}
+.album figcaption{padding:15px 18px 2px;text-align:center;font-size:.92rem}
+.album-bar{display:flex;align-items:center;gap:22px;justify-content:center;padding:10px 0}
+.album-bar button{background:none;color:var(--paper);width:46px;height:44px;border:1px solid var(--line-strong);font-size:22px;cursor:pointer;border-radius:50%}
+.album-bar button:hover,.album-bar button:focus-visible{color:var(--brass);border-color:currentColor}
+.album output{font-size:.78rem;color:var(--brass)}
+.qz{display:grid;grid-template-rows:24% 76%;background:#e8e8e8}
+.qz img:first-child{object-fit:contain}
+.proj-img img[src="burger.jpg"]{object-fit:contain;background:#100c0f}
+.proj-img img[src="gold.jpg"]{object-position:50% 64%}
+.proj-card:last-child{grid-column:1/-1}
+.proj-card:last-child .proj-img{aspect-ratio:2.6}
+@media(min-width:761px){.proj-card:last-child{display:grid;grid-template-columns:1fr 1fr}.proj-card:last-child .proj-img{aspect-ratio:1.6}}
 </style>
 </head>
 <body>
@@ -482,7 +498,7 @@
     </div>
     <div>
       <div class="hero-frame">
-        <img src="https://farahzaman.netlify.app/farah.jpg" alt="Farah Zaman">
+        <img src="farah.jpg" alt="Farah Zaman">
       </div>
       <span class="frame-tag mono">Manchester, UK</span>
     </div>
@@ -496,6 +512,7 @@
       <h2 class="section-title">Turning ideas into interfaces that actually work.</h2>
 <p>I'm a final-year Computer Science student aiming for a first-class degree. I bring fresh ideas and the drive to turn them into real, working projects.</p>
       <p>I have worked in very different places, from retail to a professional office, and this has taught me to stay calm under pressure. Alongside my studies I represent my course as a Course Rep and Ambassador, take on freelance web projects, support a student with additional needs, and recently completed an 8-week internship building a pattern generator in Python.</p>
+    </div>
     <ul class="edu-list reveal">
       <li>
         <span class="school">Manchester Metropolitan University</span>
@@ -623,45 +640,9 @@
       <span class="tag">Python</span><span class="tag">Style3D</span><span class="tag">LibreCAD</span><span class="tag">DXF</span><span class="tag">3D Body Scans</span><span class="tag">Lectra</span><span class="tag">Geometry</span>
     </div>
 
-    <div class="gallery reveal">
-      <figure class="shot" tabindex="0">
-        <img src="img/internship-01.jpg" alt="Pattern generator open next to Style3D" loading="lazy">
-        <figcaption><span class="mono">FIG. 01</span>Code and 2D pattern view side by side with 3d results </figcaption>
-      </figure>
-      <figure class="shot" tabindex="0">
-        <img src="img/internship-02.jpg" alt="Python code on the main monitor" loading="lazy">
-        <figcaption><span class="mono">FIG. 02</span>Processing body-scan data in Python (data analysis) </figcaption>
-      </figure>
-      <figure class="shot" tabindex="0">
-        <img src="img/internship-03.jpg" alt="3D body scan figures and measurement sheet" loading="lazy">
-        <figcaption><span class="mono">FIG. 03</span>Scan data and the measurement sheets behind it</figcaption>
-      </figure>
-      <figure class="shot" tabindex="0">
-        <img src="img/internship-04.jpg" alt="Body scan figures on the desk" loading="lazy">
-        <figcaption><span class="mono">FIG. 04</span>Comparing different body shapes from scans</figcaption>
-      </figure>
-      <figure class="shot" tabindex="0">
-        <img src="img/internship-05.jpg" alt="Robotics and scanning lab" loading="lazy">
-        <figcaption><span class="mono">FIG. 05</span> scans were captured</figcaption>
-      </figure>
-      <figure class="shot" tabindex="0">
-        <img src="img/internship-06.jpg" alt="Lab workstation with robot arm" loading="lazy">
-        <figcaption><span class="mono">FIG. 06</span>Robot-arm capture rig</figcaption>
-      </figure>
-      <figure class="shot" tabindex="0">
-        <img src="img/internship-07.jpg" alt="Reviewing scan results on screen" loading="lazy">
-        <figcaption><span class="mono">FIG. 07</span>Working through scan output on site </figcaption>
-      </figure>
-      <figure class="shot" tabindex="0">
-        <img src="img/internship-08.jpg" alt="Mannequins on the lab bench" loading="lazy">
-        <figcaption><span class="mono">FIG. 08</span>Mannequins used to check fit and form coded with python </figcaption>
-      </figure>
-      <figure class="shot" tabindex="0">
-        <img src="img/internship-09.jpg" alt="Large display showing a scanned figure" loading="lazy">
-        <figcaption><span class="mono">FIG. 09</span>Scan visualised on display</figcaption>
-      </figure>
-    </div>
-  </div>
+<div class="album" role="region" aria-label="Internship photos" aria-roledescription="carousel" tabindex="0">
+<div class="album-view"><figure ><img loading="lazy" src="imginternship-02.jpg.jpeg" alt="Pattern pieces on the laptop screen"><figcaption>Checking the T-shirt pattern on screen.</figcaption></figure><figure hidden><img loading="lazy" src="imginternship-01.jpg.jpeg" alt="Python code on my workstation"><figcaption>My workstation while I was writing the generator.</figcaption></figure><figure hidden><img loading="lazy" src="imginternship-03.jpg.jpeg" alt="Small body models beside a measurement sheet"><figcaption>Comparing body shapes and measurements.</figcaption></figure><figure hidden><img loading="lazy" src="imginternship-04.jpg.jpeg" alt="The university scanning lab"><figcaption>The 3D scanning lab at the University of Manchester.</figcaption></figure><figure hidden><img loading="lazy" src="imginternship-05.jpg.jpeg" alt="Torso models on a workbench"><figcaption>Looking at fit on different body forms.</figcaption></figure><figure hidden><img loading="lazy" src="imginternship-06.jpg.jpeg" alt="Robotic arm beside a workstation"><figcaption>The robotics equipment in the lab.</figcaption></figure></div>
+<div class="album-bar"><button aria-label="Previous photo">←</button><output class="mono" aria-live="polite">01 / 06</output><button aria-label="Next photo">→</button></div></div></div>
 </section>
 
 <section id="projects">
@@ -674,7 +655,7 @@
  
     <div class="proj-grid reveal">
       <div class="proj-card">
-        <div class="proj-img"><img src="https://farahzaman.netlify.app/burger.jpg" alt="MunchTok prototype"></div>
+        <div class="proj-img"><img src="burger.jpg" alt="MunchTok prototype"></div>
         <div class="proj-body">
           <span class="p-num mono">FIG. 01</span>
           <h3>MunchTok</h3>
@@ -684,8 +665,8 @@
       </div>
  
       <div class="proj-card">
-        <div class="proj-img"><img src="https://farahzaman.netlify.app/animal.jpg" alt="Nature Spotter project"></div>
-        <div class="proj-body">
+        <div class="proj-img"><img src="animal.jpg" alt="Nature Spotter project"></div>
+
           <span class="p-num mono">FIG. 02</span>
           <h3>Nature Spotter Team leader </h3>
           <p> A team project built with six other students — a platform for recording and sharing wildlife observations, covering the full development lifecycle from requirements to testing.</p>
@@ -694,7 +675,7 @@
       </div>
  
       <div class="proj-card">
-        <div class="proj-img"><img src="https://farahzaman.netlify.app/gold.jpg" alt="Aetheria Jewl brand site"></div>
+        <div class="proj-img"><img src="gold.jpg" alt="Aetheria Jewl brand site"></div>
         <div class="proj-body">
           <span class="p-num mono">FIG. 03</span>
           <h3>Aetheria Jewl</h3>
@@ -704,7 +685,7 @@
       </div>
  
       <div class="proj-card">
-        <div class="proj-img"><img src="https://farahzaman.netlify.app/basketball.jpg" alt="Client freelance project"></div>
+
         <div class="proj-body">
           <span class="p-num mono">FIG. 04</span>
           <h3>Client Front-End Build</h3>
@@ -713,6 +694,15 @@
         </div>
       </div>
     </div>
+      <div class="proj-card">
+<a href="https://qzconstruction786.netlify.app/" class="proj-img qz"><img src="qzconstruction.png" alt="QZ Construction"><img src="contruct.jpg" alt="New homes under construction"></a>
+        <div class="proj-body">
+          <span class="p-num mono">FIG. 05</span>
+          <h3>QZ Construction</h3>
+          <p>This is a simple, responsive website designed for a construction business. The goal was to create a clean, professional layout that’s easy to navigate for clients looking for services and contact information.</p><div class="tag-row"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+          <a class="proj-link" href="https://qzconstruction786.netlify.app/" target="_blank" rel="noopener">Visit QZ Construction →</a>
+        </div>
+      </div>
   </div>
 </section>
  
@@ -763,7 +753,7 @@
         </div>
       </div>
       <div class="log-entry">
-        <div class="log-thumb"><img src="https://farahzaman.netlify.app/basketball.jpg" alt="Boots — placeholder, swap for a real photo"></div>
+
         <div class="log-content">
           <div class="log-meta"><span class="hash mono">2024–2025</span><span class="yr mono">WORK</span></div>
           <h4>Beauty Specialist — Boots</h4>
@@ -785,7 +775,7 @@
         </div>
       </div>
       <div class="log-entry">
-        <div class="log-thumb"><img src="img/internship-10.jpg" alt="Internship pattern generator"></div>
+
         <div class="log-content">
           <div class="log-meta"><span class="hash mono">2026</span><span class="yr mono">INTERNSHIP</span></div>
           <h4>Urenco Internship</h4>
@@ -828,25 +818,29 @@ Collaborated with a team, contributed ideas, and applied problem-solving skills 
  
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); } });
-  }, { threshold: 0.15 });
+  }, { threshold: 0.01 });
   document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-  const lb=document.createElement('div'); lb.className='lightbox'; lb.innerHTML='<img alt="">'; document.body.appendChild(lb);
-  const open=img=>{ lb.querySelector('img').src=img.src; lb.querySelector('img').alt=img.alt; lb.classList.add('open'); };
-  document.querySelectorAll('.shot').forEach(f=>{
-    f.addEventListener('click',()=>open(f.querySelector('img')));
-    f.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(f.querySelector('img')); } });
-  });
-  lb.addEventListener('click',()=>lb.classList.remove('open'));
-  document.addEventListener('keydown',e=>{ if(e.key==='Escape') lb.classList.remove('open'); });
+  const album=document.querySelector('.album');
+  const photos=[...album.querySelectorAll('figure')];
+  let current=0,start;
+  function step(delta){
+    current=(current+delta+photos.length)%photos.length;
+    photos.forEach((photo,i)=>photo.hidden=i!==current);
+    album.querySelector('output').textContent=[current+1,photos.length].map(x=>String(x).padStart(2,'0')).join(' / ');
+  }
+  album.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>step(i?1:-1));
+  album.onkeydown=e=>{
+    if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}
+  };
+  album.ontouchstart=e=>start=e.touches.length===1?e.touches[0]:null;
+  album.ontouchend=e=>{
+    if(!start)return;
+    const end=e.changedTouches[0],dx=end.clientX-start.clientX;
+    if(Math.abs(dx)>45 && Math.abs(dx)>Math.abs(end.clientY-start.clientY))step(dx<0?1:-1);
+    start=null;
+  };
 </script>
  
 </body>
 </html>
-
-
-
-
-
-
-
